@@ -817,3 +817,21 @@ a.btn.offer__btn.offer__btn--vk:hover, a.btn.offer__btn.offer__btn--vk:focus-vis
 @media (max-width: 760px) { .hero__actions { gap: 8px; } .hero__actions .btn { padding-top: .8em; padding-bottom: .8em; } }
 .footer__bottom a.footer__mail { color: inherit; text-decoration: none; }
 .footer__bottom a.footer__mail:hover, .footer__bottom a.footer__mail:focus-visible { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Акции: цена для новых клиентов и бесплатная первая консультация */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.offer__price s { font: 400 1rem var(--sans); letter-spacing: 0; color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; margin-right: .3em; white-space: nowrap; }
+.offer__price + .offer__note { margin: -6px 0 14px; font: 400 .85rem/1.35 var(--sans); color: var(--muted); }
+.offer__note b { font-weight: 600; color: #4f3270; }
+.feature__from small:last-child { white-space: normal; }
+@media (max-width: 760px) { .offer__price + .offer__note { font-size: .8125rem; } }
+.offer__packs { margin: 0 0 16px; padding: 10px 14px 12px; background: #eee5f0; border: 1px solid var(--line); }
+.offer__packs-t { margin: 0 0 6px; font: 600 .72rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #4f3270; }
+.offer__packs ul { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.offer__packs li { display: flex; flex-direction: column; font: 400 .85rem/1.3 var(--sans); color: var(--muted); }
+.offer__packs li em { font-style: normal; font-weight: 600; color: #4f3270; font-size: .8125rem; margin-top: 2px; }
+.offer__packs li b { font: 600 1.2rem var(--serif); letter-spacing: .02em; color: #4f3270; }
+.offer__packs p:last-child { margin: 0; font: 400 .8125rem/1.35 var(--sans); color: var(--muted); }
+.offer__packs li i { font-style: normal; font-size: .8125rem; color: var(--muted); }
+.offer__packs li em + i { margin-top: 0; }
+.offer__packs li { gap: 1px; }
