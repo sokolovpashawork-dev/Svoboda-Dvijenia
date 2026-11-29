@@ -879,3 +879,6 @@ body:has(.burger[aria-expanded="true"]) .dock__chat { display: none; }
   .choose--drop .choose__list { position: absolute; top: calc(100% + 8px); left: 0; z-index: 6; width: max(100%, 340px); }
 }
 @media (max-width: 760px) { .hero__actions .choose { width: 100%; } }
+
+/* Карточки целей выезжают за край при свайпе: не даём странице «съезжать» вбок */
+#goals { overflow-x: clip; }

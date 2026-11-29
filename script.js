@@ -57,7 +57,9 @@
       var on = t === tab;
       t.setAttribute('aria-selected', String(on));
       t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      var pn = document.getElementById(t.getAttribute('aria-controls'));
+      pn.hidden = !on;
+      if (!on) pn.style.animation = '';
     });
     if (focus) tab.focus();
     // на телефоне вкладки листаются по горизонтали: показываем выбранную по центру
@@ -79,25 +81,67 @@
     });
   });
 
-  // ----- Свайп по целям: влево — следующая, вправо — предыдущая -----
+  // ----- Свайп по целям: карточка идёт за пальцем, затем уходит, а следующая плавно выезжает вслед -----
   var hint = document.querySelector('.swipe-hint');
+  var swipeBusy = false;
+  function curTab() { return tabs.findIndex(function (x) { return x.getAttribute('aria-selected') === 'true'; }); }
   document.querySelectorAll('.panel').forEach(function (panel) {
-    var sx = 0, sy = 0, t0 = 0, track = false;
+    var sx = 0, sy = 0, t0 = 0, mode = 'skip', last = 0;
+    function dragTo(dx) {
+      var has = !!tabs[curTab() + (dx < 0 ? 1 : -1)], k = has ? 1 : 0.25;
+      panel.style.transform = 'translateX(' + (dx * k) + 'px)';
+      panel.style.opacity = String(1 - Math.min(Math.abs(dx) / panel.offsetWidth, 0.6) * (has ? 0.9 : 0.3));
+    }
+    function clear() { panel.style.transform = ''; panel.style.opacity = ''; }
     panel.addEventListener('touchstart', function (e) {
-      if (e.touches.length !== 1) { track = false; return; }
-      sx = e.touches[0].clientX; sy = e.touches[0].clientY; t0 = Date.now(); track = true;
+      if (e.touches.length !== 1 || swipeBusy) { mode = 'skip'; return; }
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; t0 = Date.now(); mode = 'wait'; last = 0;
     }, { passive: true });
+    panel.addEventListener('touchmove', function (e) {
+      if (mode === 'skip' || swipeBusy || reduceMotion) return;
+      var t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (mode === 'wait') {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        mode = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'drag' : 'skip';
+        if (mode === 'skip') return;
+      }
+      last = dx; dragTo(dx);
+    }, { passive: true });
+    panel.addEventListener('touchcancel', function () { if (mode === 'drag') clear(); mode = 'skip'; }, { passive: true });
     panel.addEventListener('touchend', function (e) {
-      if (!track) return; track = false;
-      var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5 || Date.now() - t0 > 700) return;
-      var cur = tabs.findIndex(function (x) { return x.getAttribute('aria-selected') === 'true'; });
-      var next = tabs[cur + (dx < 0 ? 1 : -1)];
-      if (!next) return;
-      selectTab(next, false);
-      if (hint) hint.classList.add('is-done');
-      var top = document.querySelector('.tabs-wrap').getBoundingClientRect().top;
-      if (top < 70) window.scrollBy({ top: top - 70, behavior: reduceMotion ? 'auto' : 'smooth' });
+      var wasDrag = mode === 'drag'; mode = 'skip';
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      var next = tabs[curTab() + (dx < 0 ? 1 : -1)];
+      if (reduceMotion) {   // без анимации: просто переключаем
+        if (next && Math.abs(dx) >= 50 && Math.abs(dx) >= Math.abs(dy) * 1.5) selectTab(next, false);
+        return;
+      }
+      if (!wasDrag) return;
+      var w = panel.offsetWidth, v = Math.abs(dx) / Math.max(1, Date.now() - t0);
+      var go = next && (Math.abs(dx) > w * 0.25 || (Math.abs(dx) > 40 && v > 0.4));
+      var from = { transform: panel.style.transform || 'none', opacity: panel.style.opacity || '1' };
+      if (!go) {   // не дотянули: карточка возвращается на место
+        clear();
+        panel.animate([from, { transform: 'none', opacity: '1' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' });
+        return;
+      }
+      swipeBusy = true;
+      var dir = dx < 0 ? -1 : 1;
+      var out = panel.animate([from, { transform: 'translateX(' + (dir * w * 0.5) + 'px)', opacity: '0' }],
+        { duration: 170, easing: 'ease-in', fill: 'forwards' });
+      out.onfinish = function () {
+        clear(); out.cancel();
+        var np = document.getElementById(next.getAttribute('aria-controls'));
+        np.style.animation = 'none';   // убираем обычное «проявление», чтобы не накладывалось
+        selectTab(next, false);
+        var inn = np.animate([{ transform: 'translateX(' + (-dir * w * 0.5) + 'px)', opacity: '0' }, { transform: 'none', opacity: '1' }],
+          { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
+        inn.onfinish = function () { swipeBusy = false; };
+        inn.oncancel = function () { swipeBusy = false; };
+        if (hint) hint.classList.add('is-done');
+        var top = document.querySelector('.tabs-wrap').getBoundingClientRect().top;
+        if (top < 70) window.scrollBy({ top: top - 70, behavior: 'smooth' });
+      };
     }, { passive: true });
   });
 
