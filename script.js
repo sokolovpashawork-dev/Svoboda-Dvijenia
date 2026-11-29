@@ -79,6 +79,28 @@
     });
   });
 
+  // ----- Свайп по целям: влево — следующая, вправо — предыдущая -----
+  var hint = document.querySelector('.swipe-hint');
+  document.querySelectorAll('.panel').forEach(function (panel) {
+    var sx = 0, sy = 0, t0 = 0, track = false;
+    panel.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { track = false; return; }
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; t0 = Date.now(); track = true;
+    }, { passive: true });
+    panel.addEventListener('touchend', function (e) {
+      if (!track) return; track = false;
+      var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5 || Date.now() - t0 > 700) return;
+      var cur = tabs.findIndex(function (x) { return x.getAttribute('aria-selected') === 'true'; });
+      var next = tabs[cur + (dx < 0 ? 1 : -1)];
+      if (!next) return;
+      selectTab(next, false);
+      if (hint) hint.classList.add('is-done');
+      var top = document.querySelector('.tabs-wrap').getBoundingClientRect().top;
+      if (top < 70) window.scrollBy({ top: top - 70, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }, { passive: true });
+  });
+
   // ----- Плавное появление блоков -----
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
@@ -106,21 +128,49 @@
     });
   }
 
-  // ----- Плавающая кнопка «Написать в Telegram» (только телефон, CSS показывает её до 760 px) -----
-  // Видна, пока на экране нет первого экрана, финального призыва и подвала: там своя кнопка или контакты.
-  var fab = document.querySelector('.fab-cta');
-  if (fab && 'IntersectionObserver' in window) {
-    var seen = {};
-    function updateFab() {
-      fab.hidden = seen.hero !== false || seen.cta || seen.footer;
-    }
-    [['.hero', 'hero'], ['.cta', 'cta'], ['.footer', 'footer']].forEach(function (p) {
-      var el = document.querySelector(p[0]); if (!el) { seen[p[1]] = false; return; }
-      new IntersectionObserver(function (entries) {
-        seen[p[1]] = entries[entries.length - 1].isIntersecting; updateFab();
-      }).observe(el);
+  // ----- Плавающий чат (Telegram / ВК) над кнопкой «Наверх» -----
+  // Виден, пока на экране нет первого экрана, финального призыва и подвала: там свои кнопки или контакты.
+  var chat = document.querySelector('.dock__chat');
+  if (chat) {
+    var chatBtn = chat.querySelector('.dock__btn');
+    function setChat(on) { chat.classList.toggle('is-open', on); chatBtn.setAttribute('aria-expanded', String(on)); }
+    chatBtn.addEventListener('click', function () { setChat(!chat.classList.contains('is-open')); });
+    document.addEventListener('click', function (e) { if (!chat.contains(e.target)) setChat(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setChat(false); });
+    chat.querySelectorAll('.dock__link').forEach(function (a) { a.addEventListener('click', function () { setChat(false); }); });
+    if ('IntersectionObserver' in window) {
+      var seen = {};
+      var updateChat = function () {
+        chat.hidden = seen.hero !== false || seen.cta || seen.footer;
+        if (chat.hidden) setChat(false);
+      };
+      [['.hero', 'hero'], ['.cta', 'cta'], ['.footer', 'footer']].forEach(function (p) {
+        var el = document.querySelector(p[0]); if (!el) { seen[p[1]] = false; return; }
+        new IntersectionObserver(function (entries) {
+          seen[p[1]] = entries[entries.length - 1].isIntersecting; updateChat();
+        }).observe(el);
+      });
+    } else { chat.hidden = false; }
+  }
+
+  // ----- Выбор мессенджера в карточках услуг -----
+  var chooses = document.querySelectorAll('.choose');
+  function closeChoose(except) {
+    chooses.forEach(function (c) {
+      if (c === except) return;
+      c.querySelector('.choose__list').hidden = true;
+      c.querySelector('.choose__btn').setAttribute('aria-expanded', 'false');
     });
   }
+  chooses.forEach(function (c) {
+    var b = c.querySelector('.choose__btn'), l = c.querySelector('.choose__list');
+    b.addEventListener('click', function () {
+      var open = l.hidden; closeChoose(c);
+      l.hidden = !open; b.setAttribute('aria-expanded', String(open));
+    });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.choose')) closeChoose(null); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeChoose(null); });
 
   // ----- Значки соцсетей -----
   // Адреса впишите в index.html: атрибут href у ссылок data-social="telegram" и data-social="vk".

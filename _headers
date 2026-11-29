@@ -1,3 +1,10 @@
+# Заголовки безопасности для всех страниц (файл _headers для Cloudflare).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
 # Кэширование для Cloudflare (файл _headers). Шрифты не меняются: кэш на год.
 # Картинки: на неделю; если заменяете картинку под тем же именем, посетители увидят новую не сразу, поэтому лучше менять имя файла.
 # style.css и script.js не трогаем: браузер каждый раз быстро проверяет, не изменились ли они (так правки видны сразу).

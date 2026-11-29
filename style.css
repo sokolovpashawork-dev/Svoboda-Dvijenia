@@ -75,13 +75,10 @@ h3 { font-size: 1.35rem; }
   transition: background .2s, color .2s, border-color .2s, transform .2s;
 }
 .btn:hover { background: var(--accent-d); border-color: var(--accent-d); transform: translateY(-1px); }
-.btn--small { padding: .6em 1.3em; font-size: .88rem; }
 .btn--light { background: var(--cream); color: var(--emerald); border-color: var(--cream); }
 .btn--light:hover { background: #fff; border-color: #fff; }
 .btn--ghost-light { background: transparent; color: var(--cream); border-color: rgba(244,240,243,.55); }
 .btn--ghost-light:hover { background: rgba(244,240,243,.12); border-color: var(--cream); }
-.btn--outline { background: transparent; color: var(--emerald); border-color: var(--emerald); }
-.btn--outline:hover { background: var(--emerald); color: var(--cream); border-color: var(--emerald); }
 
 /* ===== Теги ===== */
 /* Ряд из 4 плиток всегда в одну строку: размер шрифта подгоняется под ширину карточки */
@@ -135,10 +132,8 @@ h3 { font-size: 1.35rem; }
 /* ===== Секции ===== */
 .section { padding: var(--pad) 0; background: rgba(244,240,243,.84); }
 .section--sand { background: rgba(233,226,232,.82); }
-.section--dark { background: rgba(36,21,46,.88); color: var(--cream); }
 .grid > *, .panel > * { min-width: 0; }
 .grid { display: grid; gap: clamp(32px, 6vw, 80px); }
-.grid--process { grid-template-columns: 6fr 5fr; align-items: start; }
 
 
 
@@ -169,7 +164,6 @@ h3 { font-size: 1.35rem; }
 .ticks li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
 
 /* ===== Формат работы ===== */
-.section--dark h2 { color: var(--cream); }
 
 /* ===== Шаги ===== */
 .steps { list-style: none; counter-reset: s; padding: 0; margin: 2.4rem 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 24px; }
@@ -207,7 +201,7 @@ h3 { font-size: 1.35rem; }
 .footer .social__link .ico { width: 16px; height: 16px; }
 .footer .social__link:hover { text-decoration: none; color: var(--emerald); }
 
-.to-top { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 48px; height: 48px; border: 1px solid rgba(244,240,243,.35); border-radius: 0; background: var(--emerald); color: var(--cream); font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+.to-top { flex: none; width: 48px; height: 48px; border: 1px solid rgba(244,240,243,.35); border-radius: 0; background: var(--emerald); color: var(--cream); font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
 
 /* ===== Появление ===== */
 .js .reveal { opacity: 0; transform: translateY(20px); filter: blur(8px); transition: opacity .5s ease, transform .5s cubic-bezier(.4, .12, .25, 1), filter .5s ease; }
@@ -227,7 +221,6 @@ h3 { font-size: 1.35rem; }
   .nav a:not(.btn) { padding: 1em 0; border-bottom: 1px solid var(--line); font-size: 1rem; }
 }
 @media (max-width: 900px) {
-  .grid--process { grid-template-columns: 1fr; }
 
   /* Первый экран: фото сверху, текст под ним */
   .hero { flex-direction: column; align-items: stretch; min-height: 0; padding: 0 0 32px; }
@@ -274,7 +267,6 @@ h3 { font-size: 1.35rem; }
   .footer { padding: 20px 0 12px; }
   .footer__motto { margin: 12px 0 8px; }
   .footer__bottom { padding-right: 56px; gap: 8px 16px; }
-  .to-top { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }
 }
 
 /* лисы в девизе подвала */
@@ -284,7 +276,6 @@ h3 { font-size: 1.35rem; }
 
 /* подписи на кнопках: прописные, как у заголовков */
 .btn { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; font-size: .88rem; }
-.btn--small { font-size: .8rem; }
 
 /* Фото с первого экрана как фон сайта: закреплено при прокрутке */
 body::before {
@@ -297,9 +288,7 @@ body::before {
 .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 8px; }
 .head h2 { margin-bottom: 0; }
 /* места для фото */
-.media__label { position: absolute; inset: 0; display: grid; place-items: center; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(244,240,243,.45); }
 /* поле-ловушка для спам-ботов */
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
 @media (max-width: 360px) { .social__link { width: 32px; height: 32px; } .social__link .ico { width: 16px; height: 16px; } .social { gap: 4px; } }
 
@@ -347,10 +336,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 /* ===== Услуги: главный блок с двумя форматами + карточки услуг ===== */
 .badge { display: inline-block; background: #4f3270; color: #fff; font: 600 .7rem var(--sans); letter-spacing: .1em; text-transform: uppercase; padding: .5em .85em; }
-.offer__icon { position: absolute; z-index: 3; top: 16px; left: 16px; display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid rgba(244,240,243,.5); color: var(--cream); background: rgba(20,12,28,.25); }
-.offer__icon .ico { width: 26px; height: 26px; }
-.offer__icon--lg { width: 76px; height: 76px; }
-.offer__icon--lg .ico { width: 32px; height: 32px; }
 .feature { display: grid; grid-template-columns: 1fr; margin: 28px 0 20px; background: #2b1a3a; color: var(--cream); }
 .feature__from small { font: 400 .9rem var(--sans); letter-spacing: 0; color: rgba(244,240,243,.7); }
 .offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -793,24 +778,12 @@ html:has(.lb[open]) { overflow: hidden; }
 
 .cta__note span { display: block; }
 
-/* ===== Плавающая кнопка «Написать в Telegram» (только телефон) ===== */
-.fab-cta { display: none; }
-@media (max-width: 760px) {
-  .fab-cta:not([hidden]) { position: fixed; left: 14px; right: 74px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 40; display: flex; align-items: center; justify-content: center; gap: .6em; height: 48px; padding: 0 14px; border: 1px solid #0f6fa0; background: linear-gradient(180deg, #1779ad, #0f6fa0); color: #fff; font: 600 .82rem var(--sans); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.28); animation: fabIn .4s cubic-bezier(.4, .12, .25, 1) backwards; }
-  .fab-cta .ico { width: 18px; height: 18px; flex: none; fill: #fff; stroke: #fff; }
-  body:has(.burger[aria-expanded="true"]) .fab-cta { display: none; }
-}
-@keyframes fabIn { from { opacity: 0; filter: blur(8px); transform: translateY(10px); } to { opacity: 1; filter: blur(0); transform: none; } }
-@media (prefers-reduced-motion: reduce) { .fab-cta:not([hidden]) { animation: fadeIn .4s ease backwards; } }
-
 /* ===== Кнопки «Написать во ВКонтакте» (цвет чуть темнее фирменного #0077FF ради контраста белого текста, как у Telegram) ===== */
 .ico--vk { width: 24px; height: 15px; stroke: none; fill: currentColor; flex: none; }
 .btn--vk { display: inline-flex; align-items: center; justify-content: center; gap: .6em; background: linear-gradient(180deg, #0e68e4, #085ccc); border-color: #085ccc; color: #fff; }
 .btn--vk:hover { background: linear-gradient(180deg, #1573ee, #0a63d8); border-color: #0a63d8; color: #fff; }
 .offer__actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
 .offer__actions .offer__btn, .offer--tier .offer__actions > .offer__btn { margin-top: 0; }
-a.btn.offer__btn.offer__btn--vk { height: 46px; gap: .6em; background: #fff; border-color: #0062cc; color: #0062cc; font-size: .8rem; }
-a.btn.offer__btn.offer__btn--vk:hover, a.btn.offer__btn.offer__btn--vk:focus-visible { background: #0062cc; border-color: #0062cc; color: #fff; }
 .cta__btns { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
 .cta__btns .btn { width: 100%; }
 @media (max-width: 760px) { .cta__act { width: 100%; } .cta__btns { width: 100%; } }
@@ -835,3 +808,42 @@ a.btn.offer__btn.offer__btn--vk:hover, a.btn.offer__btn.offer__btn--vk:focus-vis
 .offer__packs li i { font-style: normal; font-size: .8125rem; color: var(--muted); }
 .offer__packs li em + i { margin-top: 0; }
 .offer__packs li { gap: 1px; }
+
+/* ===== Выбор мессенджера в карточках услуг ===== */
+.choose { display: flex; flex-direction: column; gap: 8px; }
+.choose__btn::after { content: ""; flex: none; width: 7px; height: 7px; margin: -3px 0 0 .9em; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s, margin .2s; }
+.choose__btn[aria-expanded="true"]::after { transform: rotate(-135deg); margin-top: 3px; }
+.choose__list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.choose__list:not([hidden]) { animation: blurIn .3s cubic-bezier(.4, .12, .25, 1) backwards; }
+.choose__t { grid-column: 1 / -1; margin: 2px 0 0; font: 600 .75rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-align: center; }
+a.btn.choose__item { display: flex; align-items: center; justify-content: center; gap: .5em; height: 46px; padding: 0 .6em; font-size: .78rem; letter-spacing: .04em; text-decoration: none; }
+a.btn.choose__item .ico { width: 18px; height: 18px; }
+a.btn.choose__item .ico--vk { width: 22px; height: 14px; }
+@media (prefers-reduced-motion: reduce) { .choose__list:not([hidden]) { animation: fadeIn .3s ease backwards; } }
+
+/* ===== Плавающая колонка справа: чат (Telegram / ВК) и «Наверх» ===== */
+.dock { position: fixed; right: 20px; bottom: 20px; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; }
+.dock > *, .dock__chat > * { pointer-events: auto; }
+.dock__chat { position: relative; }
+.dock__chat[hidden] { display: none; }
+.dock__chat:not([hidden]) { animation: blurIn .4s cubic-bezier(.4, .12, .25, 1) backwards; }
+.dock__btn { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid rgba(244,240,243,.35); background: var(--accent); color: var(--cream); cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); transition: background .2s; }
+.dock__btn:hover, .dock__btn[aria-expanded="true"] { background: var(--accent-d); }
+.dock__btn .ico { width: 24px; height: 24px; stroke-width: 1.7; }
+.dock__list { position: absolute; right: 0; bottom: 100%; padding-bottom: 10px; display: flex; flex-direction: column; gap: 10px; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility 0s .2s; }
+.dock__chat.is-open .dock__list { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+@media (hover: hover) { .dock__chat:hover .dock__list, .dock__chat:focus-within .dock__list { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; } }
+.dock__link { display: block; width: 48px; height: 48px; border-radius: 50%; box-shadow: 0 4px 14px rgba(0,0,0,.28); transition: transform .2s; }
+.dock__link:hover, .dock__link:focus-visible { transform: scale(1.08); }
+.dock__link .ico--brand { width: 100%; height: 100%; display: block; }
+body:has(.burger[aria-expanded="true"]) .dock__chat { display: none; }
+@media (max-width: 760px) { .dock { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion: reduce) { .dock__chat:not([hidden]) { animation: fadeIn .4s ease backwards; } .dock__list { transition: none; } }
+
+/* ===== Свайп по целям ===== */
+.swipe-hint { display: none; }
+@media (max-width: 760px) {
+  .swipe-hint { display: block; margin: -8px 0 12px; font: 500 .75rem var(--sans); letter-spacing: .06em; color: var(--muted); text-align: center; transition: opacity .3s; }
+  .swipe-hint.is-done { opacity: 0; height: 0; margin: 0; overflow: hidden; }
+}
+.panel { touch-action: pan-y pinch-zoom; }
