@@ -76,7 +76,7 @@ wrangler.jsonc  # настройки публикации на Cloudflare (па�
 
 ## Адрес сайта и превью ссылки
 
-В `index.html` (теги `og:url`, `og:image`, `canonical`) и в `robots.txt` / `sitemap.xml` прописан адрес `https://sokolovpashawork-dev.github.io/Svoboda-Dvijenia/`. Если сайт будет по другому адресу или появится свой домен, замените его во всех четырёх местах. Картинка превью (`images/og.jpg`, 1200×630) показывается при отправке ссылки в Telegram, VK и другие мессенджеры; после замены адреса Telegram может держать старое превью в кэше (обновить можно через бота @WebpageBot).
+В `index.html` (теги `og:url`, `og:image`, `canonical`) и в `robots.txt` / `sitemap.xml` прописан адрес `https://fitbystrova.ru/`. Если домен сменится, замените его во всех местах командой `bash .github/tools/set-domain.sh https://новый-домен/`. Картинка превью (`images/og.jpg`, 1200×630) показывается при отправке ссылки в Telegram, VK и другие мессенджеры; после замены адреса Telegram может держать старое превью в кэше (обновить можно через бота @WebpageBot).
 
 ## Вкладки целей
 
@@ -84,17 +84,19 @@ wrangler.jsonc  # настройки публикации на Cloudflare (па�
 
 ## Иконки, 404 и поиск
 - `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` — значок вкладки и иконка для iPhone (буква «О»; можно заменить своими, сохранив имена).
-- `404.html` — страница «Не найдено» для GitHub Pages. Ссылка «На главную» и `favicon` в ней записаны полным адресом; при смене адреса (свой домен) поправьте их так же, как `canonical`, `og:url`, `og:image`, JSON-LD в `index.html`, `robots.txt` и `sitemap.xml`.
+- `404.html` — страница «Не найдено». Ссылка «На главную» и `favicon` в ней записаны полным адресом; при смене адреса (свой домен) поправьте их так же, как `canonical`, `og:url`, `og:image`, JSON-LD в `index.html`, `robots.txt` и `sitemap.xml`.
 - В `<head>` есть разметка JSON-LD (Person) для поисковиков.
 - Контраст: кнопки Telegram и серые пункты в карточке «Онлайн-созвоны» подобраны так, чтобы текст читался (≥ 4,5:1).
 
 
-## Свой домен (перед коммерческой публикацией)
-1. Купите домен и в настройках DNS добавьте записи для GitHub Pages (инструкция: docs.github.com → Pages → Custom domain). Для основного адреса без `www` добавьте A-записи GitHub и CNAME `www` → `ВАШ_ЛОГИН.github.io`.
-2. В репозитории: Settings → Pages → Custom domain → впишите домен и включите **Enforce HTTPS**. GitHub сам перенаправит вторую форму адреса (с `www` или без) на основную.
-3. Замените адрес во всех файлах одной командой (canonical, og:url, og:image, JSON-LD, sitemap.xml, robots.txt, 404.html, README, файл CNAME):
+## Свой домен (Cloudflare)
+Сейчас сайт работает на `https://fitbystrova.ru/`. Если домен придётся менять:
+1. В Cloudflare: **Add a domain** → бесплатный тариф. Cloudflare покажет два сервера имён (NS); впишите их в настройках домена у регистратора вместо прежних. Подождите, пока Cloudflare напишет, что домен активен (от минут до суток).
+2. Workers & Pages → воркер `svoboda-dvijenia` → Settings → Domains & Routes → Add → **Custom domain**: добавьте домен и `www.домен`. HTTPS-сертификат Cloudflare выпускает сам. Для `www` настройте перенаправление на основной адрес (Rules → Redirect Rules).
+3. Замените адрес в файлах одной командой (canonical, og:url, og:image, JSON-LD, sitemap.xml, robots.txt, 404.html):
    `bash .github/tools/set-domain.sh https://ваш-домен.ru/`
 4. Проверьте: открываются `https://домен`, `https://www.домен` (перенаправляет), `http://…` (перенаправляет на https); в соцсетях обновите превью через @WebpageBot (Telegram).
+5. Если нужно, чтобы адрес `…workers.dev` не открывался, отключите его в тех же настройках воркера.
 
 
 ## Скорость и мобильная версия
