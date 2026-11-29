@@ -10,7 +10,7 @@ cd "$(dirname "$0")/../.."
 # Текущий адрес берём из canonical в index.html
 OLD="$(grep -o 'rel="canonical" href="[^"]*"' index.html | sed 's/.*href="//;s/"$//')"
 [[ -n "$OLD" ]] || { echo "Не нашёл canonical в index.html"; exit 1; }
-FILES="index.html 404.html robots.txt sitemap.xml"
+FILES="index.html diastaz.html osanka.html 404.html robots.txt sitemap.xml"
 for f in $FILES; do sed -i "s|${OLD}|${NEW}|g" "$f"; done
 echo "Готово: ${OLD} → ${NEW}"
 echo "Проверка остатков старого адреса:"
