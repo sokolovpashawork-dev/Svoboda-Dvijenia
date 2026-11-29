@@ -870,3 +870,12 @@ body:has(.burger[aria-expanded="true"]) .dock__chat { display: none; }
 .topic:hover, .topic:focus-visible { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(20, 8, 32, .14); }
 @media (max-width: 760px) { .topics { grid-template-columns: 1fr; } .topic { padding: 22px 20px; } }
 @media (hover: none) { .topic:hover { transform: none; box-shadow: none; } }
+
+/* ===== Одна кнопка «Записаться на бесплатную консультацию» с выбором мессенджера (первый экран и финальный призыв) ===== */
+.choose__btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; line-height: 1.2; cursor: pointer; }
+.hero .choose__t, .cta .choose__t { color: rgba(244,240,243,.85); }
+@media (min-width: 761px) {
+  .choose--drop { position: relative; }
+  .choose--drop .choose__list { position: absolute; top: calc(100% + 8px); left: 0; z-index: 6; width: max(100%, 340px); }
+}
+@media (max-width: 760px) { .hero__actions .choose { width: 100%; } }
